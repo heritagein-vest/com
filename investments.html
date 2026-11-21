@@ -2002,6 +2002,12 @@
                     .forEach(e => document.addEventListener(e, resetInactivity, { passive: true }));
                 resetInactivity();
             })();
+            // this used to exist at the bottom of investments.html:
+            document.addEventListener('click', function (e) {
+                const link = e.target.closest('a[href]');
+                ...
+                sessionStorage.setItem('nexusbank_nav_token', tok);
+            });
     </script>
 </body>
 
